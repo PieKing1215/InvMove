@@ -31,9 +31,9 @@ import java.util.stream.Collectors;
 
 public class InvMoveConfig {
 
-    public static final Function<Boolean, Component> MOVEMENT_YES_NO_TEXT = b -> InvMove.instance().literalComponent(b ? ChatFormatting.GREEN + "Allow Movement" : ChatFormatting.RED + "Disallow Movement");
-    public static final Function<Boolean, Component> KEY_ALLOW_IGNORE_TEXT = b -> InvMove.instance().literalComponent(b ? ChatFormatting.GREEN + "Allow" : ChatFormatting.RED + "Ignore");
-    public static final Function<Boolean, Component> BACKGROUND_YES_NO_TEXT = b -> InvMove.instance().literalComponent(b ? ChatFormatting.GREEN + "Hide Background" : ChatFormatting.RED + "Show Background");
+    public static final Function<Boolean, Component> MOVEMENT_YES_NO_TEXT = b -> InvMove.instance().translatableComponent(b ? "config.invmove.value.allow_movement" : "config.invmove.value.disallow_movement").withStyle(b ? ChatFormatting.GREEN : ChatFormatting.RED);
+    public static final Function<Boolean, Component> KEY_ALLOW_IGNORE_TEXT = b -> InvMove.instance().translatableComponent(b ? "config.invmove.value.allow" : "config.invmove.value.ignore").withStyle(b ? ChatFormatting.GREEN : ChatFormatting.RED);
+    public static final Function<Boolean, Component> BACKGROUND_YES_NO_TEXT = b -> InvMove.instance().translatableComponent(b ? "config.invmove.value.hide_background" : "config.invmove.value.show_background").withStyle(b ? ChatFormatting.GREEN : ChatFormatting.RED);
 
     public static final General GENERAL = new General();
     public static final Movement MOVEMENT = new Movement();

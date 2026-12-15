@@ -107,6 +107,12 @@ public abstract class InvMove {
         //?} else
         /*return new TranslatableComponent(key);*/
     }
+    public MutableComponent translatableComponent(String key, Object... args) {
+        //? if >=1.19 {
+        return Component.translatable(key, args);
+        //?} else
+        /*return new TranslatableComponent(key, args);*/
+    }
     public MutableComponent literalComponent(String text) {
         //? if >=1.19 {
         return Component.literal(text);

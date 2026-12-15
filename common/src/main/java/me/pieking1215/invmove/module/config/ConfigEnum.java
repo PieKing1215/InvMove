@@ -11,6 +11,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.util.GsonHelper;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -28,11 +29,16 @@ public class ConfigEnum<T extends Enum<T>> extends ConfigEntry<T> {
         return this;
     }
 
+    private static String enumValueKey(String id, Enum<?> value) {
+        return id + "." + value.name().replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT);
+    }
+
     @Override
     void addTo(ConfigCategory category, ConfigEntryBuilder eb, String id) {
         //noinspection unchecked
         EnumSelectorBuilder<T> esb = eb.startEnumSelector(InvMove.instance().translatableComponent(id), (Class<T>) this.defaultValue.getClass(), this.value)
             .setDefaultValue(this.getDefault())
+            .setEnumNameProvider(value -> InvMove.instance().translatableComponent(enumValueKey(id, value)))
             .setSaveConsumer(this::set)
             .setTooltip(InvMove.instance().translatableComponent("tooltip." + id));
 
@@ -44,6 +50,7 @@ public class ConfigEnum<T extends Enum<T>> extends ConfigEntry<T> {
         //noinspection unchecked
         EnumSelectorBuilder<T> esb = eb.startEnumSelector(InvMove.instance().translatableComponent(id), (Class<T>) this.defaultValue.getClass(), this.value)
                 .setDefaultValue(this.getDefault())
+                .setEnumNameProvider(value -> InvMove.instance().translatableComponent(enumValueKey(id, value)))
                 .setSaveConsumer(this::set)
                 .setTooltip(InvMove.instance().translatableComponent("tooltip." + id));
         if (Language.getInstance().has("tooltip." + id)) {

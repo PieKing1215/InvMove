@@ -64,7 +64,7 @@ public class VanillaModule extends ModuleImpl {
 
         register(GameModeSwitcherScreen.class).movement(Movement.SUGGEST_ENABLE);
 
-        recipeBookAllowMovement = m_config.bool("Recipe Book", "recipeBook", true).textFn(InvMoveConfig.MOVEMENT_YES_NO_TEXT);
+        recipeBookAllowMovement = m_config.bool("config.invmove.vanilla.movement.recipeBook", "recipeBook", true).textFn(InvMoveConfig.MOVEMENT_YES_NO_TEXT);
         register(InventoryScreen.class)                     .cfg("inventory").display("container.inventory").submit();
         register(HorseInventoryScreen.class)                .cfg("horseInventory").submit();
         register(CreativeModeInventoryScreen.class)         .cfg("creative").display(
