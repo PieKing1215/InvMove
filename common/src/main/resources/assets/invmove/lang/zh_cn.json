@@ -1,0 +1,55 @@
+{
+  "config.invmove.title": "InvMove 配置",
+  "key.invmove.category.general": "常规",
+  "key.invmove.category.movement": "界面移动",
+  "key.invmove.category.background": "界面背景",
+
+  "config.invmove.general.enable": "启用模组",
+  "tooltip.config.invmove.general.enable": "启用整个模组",
+  "config.invmove.general.debugDisplay": "调试显示",
+  "tooltip.config.invmove.general.debugDisplay": "启用调试显示。\n（尚不支持 26.x）",
+
+  "config.invmove.movement.enable": "在物品栏中移动",
+  "tooltip.config.invmove.movement.enable": "在物品栏内启用移动。\n你可以在下方手动关闭特定的物品栏。\n你可以设置一个按键来切换此功能。",
+  "config.invmove.movement.sneak": "潜行模式",
+  "tooltip.config.invmove.movement.sneak": "如何处理在物品栏内的潜行:\nOff = 不潜行\nMaintain = 如果打开物品栏时正在潜行,则保持潜行\nPressed = 仅在按住潜行键时潜行\nMaintainWhilePressed = 保持潜行,直到松开潜行键\n(按 Shift 点击时,Pressed 可能会造成干扰)\n(如果使用切换潜行,Pressed 允许切换,其他两种模式则保持潜行)",
+  "config.invmove.movement.sneak_disallowed": "不允许时的潜行模式",
+  "tooltip.config.invmove.movement.sneak_disallowed": "决定在已禁用移动的物品栏内的潜行行为。\nOff = 自动取消潜行(原版行为)\nMaintain = 如果打开物品栏时正在潜行,则保持潜行\nPressed = 仅在按住潜行键时潜行\nMaintainWhilePressed = 保持潜行,直到松开潜行键\n(按 Shift 点击时,Pressed 可能会造成干扰)\n(如果使用切换潜行,Pressed 允许切换,其他两种模式则保持潜行)",
+  "config.invmove.movement.sneak_flying": "创造模式飞行时的潜行模式",
+  "tooltip.config.invmove.movement.sneak_flying": "决定在已启用移动的物品栏内进行创造模式飞行时的潜行行为。\nOff = 自动取消潜行(原版行为)\nMaintain = 如果打开物品栏时正在潜行,则保持潜行\nPressed = 仅在按住潜行键时潜行\nMaintainWhilePressed = 保持潜行,直到松开潜行键\n(按 Shift 点击时,Pressed 可能会造成干扰)\n(如果使用切换潜行,Pressed 允许切换,其他两种模式则保持潜行)",
+  "config.invmove.movement.jump": "允许跳跃",
+  "tooltip.config.invmove.movement.jump": "允许在物品栏中跳跃。",
+  "config.invmove.movement.dismount": "允许下马",
+  "tooltip.config.invmove.movement.dismount": "允许在物品栏中下马。",
+  "config.invmove.movement.textFieldDisables": "文本框禁用移动",
+  "tooltip.config.invmove.movement.textFieldDisables": "当文本框获得焦点时，禁用物品栏中的移动。",
+  "config.invmove.movement.unrecognizedScreenDefault": "未识别界面的默认设置",
+  "tooltip.config.invmove.movement.unrecognizedScreenDefault": "新未识别界面的默认状态。",
+
+  "config.invmove.background.enable": "隐藏物品栏背景",
+  "tooltip.config.invmove.background.enable": "在物品栏内隐藏背景色调。\n你可以在下方手动关闭特定的物品栏。",
+  "config.invmove.background.hideOnPause": "暂停界面背景",
+  "tooltip.config.invmove.background.hideOnPause": "如何处理会暂停游戏的界面:\nShow = 始终显示背景\nShowSP = 在单人游戏中显示背景,否则允许隐藏\nAllowHide = 允许隐藏背景",
+  "config.invmove.background.unrecognizedScreenDefault": "未识别界面的默认设置",
+  "tooltip.config.invmove.background.unrecognizedScreenDefault": "新未识别界面的默认状态。",
+
+  "key.invmove.category.movement.keys": "允许的按键",
+  "key.invmove.category.movement.keys.desc": "只有标记为“允许”的按键会由模组处理。",
+
+  "key.invmove.module.nooptions": "此模块没有任何选项。",
+
+  "key.invmove.unrecognized": "未识别的界面类型",
+  "key.invmove.unrecognized.desc": "未识别的界面在与之交互后会显示在这里。",
+  "key.invmove.unrecognized.nomod": "未知",
+
+  "key.category.invmove.main": "InvMove",
+  "keybind.invmove.toggleMove": "切换界面移动",
+
+  "key.invmove.modules": "模块",
+  "key.invmove.module.vanilla": "原版",
+
+  "config.invmove.vanilla.movement.horseInventory": "马的物品栏",
+  "config.invmove.vanilla.backgroundHide.horseInventory": "马的物品栏",
+  "tooltip.gui.advancements": "此菜单是暂停界面，因此此选项可能会被覆盖。",
+  "tooltip.item.minecraft.book": "此菜单是暂停界面，因此此选项可能会被覆盖。"
+}

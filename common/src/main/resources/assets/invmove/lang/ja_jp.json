@@ -1,0 +1,55 @@
+{
+  "config.invmove.title": "InvMove 設定",
+  "key.invmove.category.general": "一般",
+  "key.invmove.category.movement": "UI移動",
+  "key.invmove.category.background": "UI背景",
+
+  "config.invmove.general.enable": "MODを有効化",
+  "tooltip.config.invmove.general.enable": "MOD全体を有効にします",
+  "config.invmove.general.debugDisplay": "デバッグ表示",
+  "tooltip.config.invmove.general.debugDisplay": "デバッグ表示を有効にします。\n（26.xではまだ未対応）",
+
+  "config.invmove.movement.enable": "インベントリ内で移動",
+  "tooltip.config.invmove.movement.enable": "インベントリ内で移動できるようにします。\n下で特定のインベントリを個別に無効にできます。\nこの機能を切り替えるキー割り当てを設定できます。",
+  "config.invmove.movement.sneak": "スニークモード",
+  "tooltip.config.invmove.movement.sneak": "インベントリ内でのスニークの扱い:\nOff = スニークしない\nMaintain = インベントリを開いたときにスニークしていた場合、スニークを維持する\nPressed = スニークボタンを押している間のみスニークする\nMaintainWhilePressed = スニークボタンを離すまで維持する\n(Pressed はShift+クリック時に邪魔になることがあります)\n(スニークの切り替え設定を使用している場合、Pressed では切り替えが可能で、他の2つのモードは維持されます)",
+  "config.invmove.movement.sneak_disallowed": "禁止時のスニークモード",
+  "tooltip.config.invmove.movement.sneak_disallowed": "移動が無効なインベントリ内でのスニークの動作を決定します。\nOff = 自動的にスニークを解除する(バニラの動作)\nMaintain = インベントリを開いたときにスニークしていた場合、スニークを維持する\nPressed = スニークボタンを押している間のみスニークする\nMaintainWhilePressed = スニークボタンを離すまで維持する\n(Pressed はShift+クリック時に邪魔になることがあります)\n(スニークの切り替え設定を使用している場合、Pressed では切り替えが可能で、他の2つのモードは維持されます)",
+  "config.invmove.movement.sneak_flying": "クリエイティブ飛行中のスニークモード",
+  "tooltip.config.invmove.movement.sneak_flying": "クリエイティブモードで飛行中に移動が有効なインベントリ内でのスニークの動作を決定します。\nOff = 自動的にスニークを解除する(バニラの動作)\nMaintain = インベントリを開いたときにスニークしていた場合、スニークを維持する\nPressed = スニークボタンを押している間のみスニークする\nMaintainWhilePressed = スニークボタンを離すまで維持する\n(Pressed はShift+クリック時に邪魔になることがあります)\n(スニークの切り替え設定を使用している場合、Pressed では切り替えが可能で、他の2つのモードは維持されます)",
+  "config.invmove.movement.jump": "ジャンプを許可",
+  "tooltip.config.invmove.movement.jump": "インベントリ内でのジャンプを許可します。",
+  "config.invmove.movement.dismount": "降車を許可",
+  "tooltip.config.invmove.movement.dismount": "インベントリ内での降車を許可します。",
+  "config.invmove.movement.textFieldDisables": "テキスト欄で移動を無効化",
+  "tooltip.config.invmove.movement.textFieldDisables": "テキスト欄にフォーカスしている時、インベントリ内の移動を無効にします。",
+  "config.invmove.movement.unrecognizedScreenDefault": "未認識画面の初期設定",
+  "tooltip.config.invmove.movement.unrecognizedScreenDefault": "新しい未認識UIの初期状態です。",
+
+  "config.invmove.background.enable": "インベントリの背景を非表示",
+  "tooltip.config.invmove.background.enable": "インベントリ内で背景の色合いを非表示にします。\n下で特定のインベントリを個別に無効にできます。",
+  "config.invmove.background.hideOnPause": "ポーズ画面の背景",
+  "tooltip.config.invmove.background.hideOnPause": "ゲームをポーズする画面の扱い:\nShow = 常に背景を表示する\nShowSP = シングルプレイでは背景を表示し、それ以外では非表示を許可する\nAllowHide = 背景を非表示にすることを許可する",
+  "config.invmove.background.unrecognizedScreenDefault": "未認識画面の初期設定",
+  "tooltip.config.invmove.background.unrecognizedScreenDefault": "新しい未認識UIの初期状態です。",
+
+  "key.invmove.category.movement.keys": "許可するキー",
+  "key.invmove.category.movement.keys.desc": "「許可」に設定されたキーのみMODが処理します。",
+
+  "key.invmove.module.nooptions": "このモジュールにはオプションがありません。",
+
+  "key.invmove.unrecognized": "未認識のUI種類",
+  "key.invmove.unrecognized.desc": "未認識のGUIは、操作されるとここに表示されます。",
+  "key.invmove.unrecognized.nomod": "不明",
+
+  "key.category.invmove.main": "InvMove",
+  "keybind.invmove.toggleMove": "UI移動の切り替え",
+
+  "key.invmove.modules": "モジュール",
+  "key.invmove.module.vanilla": "バニラ",
+
+  "config.invmove.vanilla.movement.horseInventory": "ウマのインベントリ",
+  "config.invmove.vanilla.backgroundHide.horseInventory": "ウマのインベントリ",
+  "tooltip.gui.advancements": "このメニューはポーズ画面のため、このオプションは上書きされる場合があります。",
+  "tooltip.item.minecraft.book": "このメニューはポーズ画面のため、このオプションは上書きされる場合があります。"
+}

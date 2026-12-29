@@ -1,0 +1,55 @@
+{
+  "config.invmove.title": "Configuration d'InvMove",
+  "key.invmove.category.general": "Général",
+  "key.invmove.category.movement": "Mouvement de l'UI",
+  "key.invmove.category.background": "Arrière-plan de l'UI",
+
+  "config.invmove.general.enable": "Activer le mod",
+  "tooltip.config.invmove.general.enable": "Activer l'ensemble du mod",
+  "config.invmove.general.debugDisplay": "Affichage de débogage",
+  "tooltip.config.invmove.general.debugDisplay": "Activer l'affichage de débogage.\n(pas encore pris en charge sur la 26.x)",
+
+  "config.invmove.movement.enable": "Se déplacer dans les inventaires",
+  "tooltip.config.invmove.movement.enable": "Active le mouvement dans les inventaires.\nVous pouvez désactiver manuellement certains inventaires ci-dessous.\nVous pouvez définir un raccourci clavier pour activer ou désactiver cette option.",
+  "config.invmove.movement.sneak": "Mode accroupissement",
+  "tooltip.config.invmove.movement.sneak": "Comment gérer l'accroupissement dans les inventaires :\nOff = Pas d'accroupissement\nMaintain = Reste accroupi si vous l'étiez à l'ouverture de l'inventaire\nPressed = S'accroupir uniquement en maintenant le bouton d'accroupissement\nMaintainWhilePressed = Maintenir jusqu'au relâchement du bouton d'accroupissement\n(Pressed peut gêner lors des clics avec Shift)\n(Avec l'accroupissement en mode alterné, Pressed permet de basculer et les deux autres modes maintiennent)",
+  "config.invmove.movement.sneak_disallowed": "Mode accroupissement lorsque non autorisé",
+  "tooltip.config.invmove.movement.sneak_disallowed": "Détermine le comportement d'accroupissement dans les inventaires dont le mouvement est désactivé.\nOff = Arrêt automatique de l'accroupissement (comportement Vanilla)\nMaintain = Reste accroupi si vous l'étiez à l'ouverture de l'inventaire\nPressed = S'accroupir uniquement en maintenant le bouton d'accroupissement\nMaintainWhilePressed = Maintenir jusqu'au relâchement du bouton d'accroupissement\n(Pressed peut gêner lors des clics avec Shift)\n(Avec l'accroupissement en mode alterné, Pressed permet de basculer et les deux autres modes maintiennent)",
+  "config.invmove.movement.sneak_flying": "Mode accroupissement en vol créatif",
+  "tooltip.config.invmove.movement.sneak_flying": "Détermine le comportement d'accroupissement dans les inventaires dont le mouvement est activé pendant le vol en mode créatif.\nOff = Arrêt automatique de l'accroupissement (comportement Vanilla)\nMaintain = Reste accroupi si vous l'étiez à l'ouverture de l'inventaire\nPressed = S'accroupir uniquement en maintenant le bouton d'accroupissement\nMaintainWhilePressed = Maintenir jusqu'au relâchement du bouton d'accroupissement\n(Pressed peut gêner lors des clics avec Shift)\n(Avec l'accroupissement en mode alterné, Pressed permet de basculer et les deux autres modes maintiennent)",
+  "config.invmove.movement.jump": "Autoriser le saut",
+  "tooltip.config.invmove.movement.jump": "Autoriser le saut à l'intérieur des inventaires.",
+  "config.invmove.movement.dismount": "Autoriser de descendre d'une monture",
+  "tooltip.config.invmove.movement.dismount": "Autoriser de descendre d'une monture à l'intérieur des inventaires.",
+  "config.invmove.movement.textFieldDisables": "Le champ de texte désactive le mouvement",
+  "tooltip.config.invmove.movement.textFieldDisables": "Désactiver le mouvement dans les inventaires lorsqu'un champ de texte est actif.",
+  "config.invmove.movement.unrecognizedScreenDefault": "Valeur par défaut des écrans non reconnus",
+  "tooltip.config.invmove.movement.unrecognizedScreenDefault": "État par défaut des nouvelles interfaces non reconnues.",
+
+  "config.invmove.background.enable": "Masquer l'arrière-plan des inventaires",
+  "tooltip.config.invmove.background.enable": "Masque la teinte d'arrière-plan dans les inventaires.\nVous pouvez désactiver manuellement certains inventaires ci-dessous.",
+  "config.invmove.background.hideOnPause": "Arrière-plan des écrans de pause",
+  "tooltip.config.invmove.background.hideOnPause": "Comment gérer les écrans qui mettent le jeu en pause :\nShow = Toujours afficher l'arrière-plan\nShowSP = Afficher l'arrière-plan en solo, sinon autoriser le masquage\nAllowHide = Autoriser le masquage de l'arrière-plan",
+  "config.invmove.background.unrecognizedScreenDefault": "Valeur par défaut des écrans non reconnus",
+  "tooltip.config.invmove.background.unrecognizedScreenDefault": "État par défaut des nouvelles interfaces non reconnues.",
+
+  "key.invmove.category.movement.keys": "Touches autorisées",
+  "key.invmove.category.movement.keys.desc": "Seules les touches marquées « Autoriser » seront gérées par le mod.",
+
+  "key.invmove.module.nooptions": "Ce module n'a aucune option.",
+
+  "key.invmove.unrecognized": "Types d'interfaces non reconnus",
+  "key.invmove.unrecognized.desc": "Les interfaces non reconnues apparaissent ici une fois qu'elles ont été utilisées.",
+  "key.invmove.unrecognized.nomod": "Inconnu",
+
+  "key.category.invmove.main": "InvMove",
+  "keybind.invmove.toggleMove": "Basculer le mouvement de l'UI",
+
+  "key.invmove.modules": "Modules",
+  "key.invmove.module.vanilla": "Vanilla",
+
+  "config.invmove.vanilla.movement.horseInventory": "Inventaire du cheval",
+  "config.invmove.vanilla.backgroundHide.horseInventory": "Inventaire du cheval",
+  "tooltip.gui.advancements": "Ce menu est un écran de pause, cette option peut donc être remplacée.",
+  "tooltip.item.minecraft.book": "Ce menu est un écran de pause, cette option peut donc être remplacée."
+}

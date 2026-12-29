@@ -1,0 +1,55 @@
+{
+  "config.invmove.title": "Configuração do InvMove",
+  "key.invmove.category.general": "Geral",
+  "key.invmove.category.movement": "Movimentação na UI",
+  "key.invmove.category.background": "Fundo da UI",
+
+  "config.invmove.general.enable": "Ativar mod",
+  "tooltip.config.invmove.general.enable": "Ativar o mod inteiro",
+  "config.invmove.general.debugDisplay": "Exibição de depuração",
+  "tooltip.config.invmove.general.debugDisplay": "Ativar a exibição de depuração.\n(ainda não suportado na versão 26.x)",
+
+  "config.invmove.movement.enable": "Movimentar em inventários",
+  "tooltip.config.invmove.movement.enable": "Ativa a movimentação dentro dos inventários.\nVocê pode desativar manualmente certos inventários abaixo.\nHá uma tecla de atalho que você pode definir para alternar isso.",
+  "config.invmove.movement.sneak": "Modo de agachar",
+  "tooltip.config.invmove.movement.sneak": "Como lidar com o ato de agachar dentro dos inventários:\nOff = Sem agachar\nMaintain = Continua agachado se você estava agachado quando o inventário foi aberto\nPressed = Agacha apenas enquanto o botão de agachar estiver pressionado\nMaintainWhilePressed = Mantém até o botão de agachar ser solto\n(Pressed pode atrapalhar ao clicar com Shift)\n(Se usar alternar agachar, Pressed permite alternar e os outros dois modos mantêm)",
+  "config.invmove.movement.sneak_disallowed": "Modo de agachar quando não permitido",
+  "tooltip.config.invmove.movement.sneak_disallowed": "Determina o comportamento de agachar dentro dos inventários que têm a movimentação desativada.\nOff = Para de agachar automaticamente (comportamento Vanilla)\nMaintain = Continua agachado se você estava agachado quando abriu o inventário\nPressed = Agacha apenas enquanto o botão de agachar estiver pressionado\nMaintainWhilePressed = Mantém até o botão de agachar ser solto\n(Pressed pode atrapalhar ao clicar com Shift)\n(Se usar alternar agachar, Pressed permite alternar e os outros dois modos mantêm)",
+  "config.invmove.movement.sneak_flying": "Modo de agachar durante o voo criativo",
+  "tooltip.config.invmove.movement.sneak_flying": "Determina o comportamento de agachar dentro dos inventários que têm a movimentação ativada durante o voo no modo criativo.\nOff = Para de agachar automaticamente (comportamento Vanilla)\nMaintain = Continua agachado se você estava agachado quando abriu o inventário\nPressed = Agacha apenas enquanto o botão de agachar estiver pressionado\nMaintainWhilePressed = Mantém até o botão de agachar ser solto\n(Pressed pode atrapalhar ao clicar com Shift)\n(Se usar alternar agachar, Pressed permite alternar e os outros dois modos mantêm)",
+  "config.invmove.movement.jump": "Permitir pular",
+  "tooltip.config.invmove.movement.jump": "Permitir pular enquanto estiver dentro de inventários.",
+  "config.invmove.movement.dismount": "Permitir desmontar",
+  "tooltip.config.invmove.movement.dismount": "Permitir desmontar enquanto estiver dentro de inventários.",
+  "config.invmove.movement.textFieldDisables": "Campo de texto desativa a movimentação",
+  "tooltip.config.invmove.movement.textFieldDisables": "Desativar a movimentação em inventários quando um campo de texto estiver em foco.",
+  "config.invmove.movement.unrecognizedScreenDefault": "Padrão para telas não reconhecidas",
+  "tooltip.config.invmove.movement.unrecognizedScreenDefault": "Estado padrão para novas UIs não reconhecidas.",
+
+  "config.invmove.background.enable": "Ocultar fundos de inventário",
+  "tooltip.config.invmove.background.enable": "Oculta o fundo escurecido dentro dos inventários.\nVocê pode desativar manualmente certos inventários abaixo.",
+  "config.invmove.background.hideOnPause": "Fundo das telas de pausa",
+  "tooltip.config.invmove.background.hideOnPause": "Como lidar com telas que pausam o jogo:\nShow = Sempre mostrar o fundo\nShowSP = Mostrar o fundo no modo um jogador; caso contrário, permitir ocultar\nAllowHide = Permitir que o fundo seja ocultado",
+  "config.invmove.background.unrecognizedScreenDefault": "Padrão para telas não reconhecidas",
+  "tooltip.config.invmove.background.unrecognizedScreenDefault": "Estado padrão para novas UIs não reconhecidas.",
+
+  "key.invmove.category.movement.keys": "Teclas permitidas",
+  "key.invmove.category.movement.keys.desc": "Somente as teclas marcadas como \"Permitir\" serão tratadas pelo mod.",
+
+  "key.invmove.module.nooptions": "Este módulo não possui nenhuma opção.",
+
+  "key.invmove.unrecognized": "Tipos de UI não reconhecidos",
+  "key.invmove.unrecognized.desc": "As GUIs não reconhecidas aparecem aqui assim que tiverem sido usadas.",
+  "key.invmove.unrecognized.nomod": "Desconhecido",
+
+  "key.category.invmove.main": "InvMove",
+  "keybind.invmove.toggleMove": "Alternar movimentação na UI",
+
+  "key.invmove.modules": "Módulos",
+  "key.invmove.module.vanilla": "Vanilla",
+
+  "config.invmove.vanilla.movement.horseInventory": "Inventário de cavalo",
+  "config.invmove.vanilla.backgroundHide.horseInventory": "Inventário de cavalo",
+  "tooltip.gui.advancements": "Este menu é uma tela de pausa, então esta opção pode ser sobrescrita.",
+  "tooltip.item.minecraft.book": "Este menu é uma tela de pausa, então esta opção pode ser sobrescrita."
+}
