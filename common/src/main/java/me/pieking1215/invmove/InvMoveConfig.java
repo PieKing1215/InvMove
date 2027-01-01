@@ -17,7 +17,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.spongepowered.asm.mixin.throwables.ClassMetadataNotFoundException;
+import org.spongepowered.asm.mixin.throwables.MixinError;
+import org.spongepowered.asm.mixin.throwables.MixinException;
 
 import java.io.File;
 import java.io.FileReader;
@@ -516,7 +517,7 @@ public class InvMoveConfig {
                                 //noinspection unchecked
                                 hm.putIfAbsent((Class<? extends Screen>) cl, entry.getValue().getAsBoolean());
                             }
-                        } catch (ClassNotFoundException | NoClassDefFoundError | ClassMetadataNotFoundException ignored) {}
+                        } catch (ClassNotFoundException | LinkageError | MixinError | MixinException | TypeNotPresentException ignored) {}
                     }
                 }
             }
@@ -537,7 +538,7 @@ public class InvMoveConfig {
                                 //noinspection unchecked
                                 hm.putIfAbsent((Class<? extends Screen>) cl, entry.getValue().getAsBoolean());
                             }
-                        } catch (ClassNotFoundException | NoClassDefFoundError | ClassMetadataNotFoundException ignored) {}
+                        } catch (ClassNotFoundException | LinkageError | MixinError | MixinException | TypeNotPresentException ignored) {}
                     }
                 }
             }

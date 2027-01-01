@@ -38,10 +38,13 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.spongepowered.asm.mixin.throwables.MixinError;
+import org.spongepowered.asm.mixin.throwables.MixinException;
 
 import java.io.File;
 import java.lang.reflect.Field;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public abstract class InvMove {
@@ -497,12 +500,33 @@ public abstract class InvMove {
         }
     }
 
+    private static final Map<Class<?>, Field[]> declaredFieldsCache = new ConcurrentHashMap<>();
+
+    private static Field[] getDeclaredFieldsSafe(Class<?> aClass) {
+        Field[] cached = declaredFieldsCache.get(aClass);
+        if (cached != null) {
+            return cached;
+        }
+
+        Field[] fields;
+        try {
+            fields = aClass.getDeclaredFields();
+        } catch (LinkageError | MixinError | MixinException | TypeNotPresentException e) {
+            LOGGER.warn("Failed to inspect declared fields of {}; skipping its fields: {}", aClass.getName(), e.toString());
+            fields = new Field[0];
+        }
+
+        Field[] existing = declaredFieldsCache.putIfAbsent(aClass, fields);
+        return existing != null ? existing : fields;
+    }
+
     public static Field[] getDeclaredFieldsSuper(Class<?> aClass) {
         List<Field> fs = new ArrayList<>();
 
-        do{
-            fs.addAll(Arrays.asList(aClass.getDeclaredFields()));
-        }while((aClass = aClass.getSuperclass()) != null);
+        while (aClass != null && aClass != Object.class) {
+            Collections.addAll(fs, getDeclaredFieldsSafe(aClass));
+            aClass = aClass.getSuperclass();
+        }
 
         return fs.toArray(new Field[0]);
     }

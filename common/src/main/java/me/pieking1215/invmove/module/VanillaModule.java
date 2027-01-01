@@ -9,6 +9,8 @@ import me.pieking1215.invmove.module.config.ConfigBool;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.achievement.StatsScreen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
@@ -18,14 +20,80 @@ import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 import static me.pieking1215.invmove.InvMove.getDeclaredFieldsSuper;
 
 public class VanillaModule extends ModuleImpl {
 
+    private static final Map<Class<?>, Field[]> editBoxFieldsCache = new ConcurrentHashMap<>();
+
     protected ConfigBool recipeBookAllowMovement;
+
+    private static Field[] getEditBoxFields(Class<?> screenClass) {
+        Field[] cached = editBoxFieldsCache.get(screenClass);
+        if (cached != null) {
+            return cached;
+        }
+
+        List<Field> editBoxFields = new ArrayList<>();
+        for (Field f : getDeclaredFieldsSuper(screenClass)) {
+            if (EditBox.class.isAssignableFrom(f.getType())) {
+                try {
+                    f.setAccessible(true);
+                    editBoxFields.add(f);
+                } catch (RuntimeException e) {
+                    InvMove.LOGGER.warn("Failed to access EditBox field {} on {}: {}", f.getName(), f.getDeclaringClass().getName(), e.toString());
+                }
+            }
+        }
+
+        Field[] result = editBoxFields.toArray(new Field[0]);
+        Field[] existing = editBoxFieldsCache.putIfAbsent(screenClass, result);
+        return existing != null ? existing : result;
+    }
+
+    private static boolean isActiveEditBox(Object obj) {
+        if (obj instanceof EditBox) {
+            EditBox tfw = (EditBox) obj;
+            return tfw.isVisible() && tfw.active && tfw.canConsumeInput();
+        }
+        return false;
+    }
+
+    private static boolean hasActiveEditBoxWidget(Screen screen) {
+        GuiEventListener focused = screen.getFocused();
+        for (int depth = 0; focused != null && depth < 16; depth++) {
+            if (isActiveEditBox(focused)) {
+                return true;
+            }
+            if (focused instanceof ContainerEventHandler) {
+                GuiEventListener next = ((ContainerEventHandler) focused).getFocused();
+                if (next == focused) {
+                    break;
+                }
+                focused = next;
+            } else {
+                break;
+            }
+        }
+
+        List<? extends GuiEventListener> children = screen.children();
+        if (children != null) {
+            for (GuiEventListener child : children) {
+                if (isActiveEditBox(child)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
 
     @Override
     public String getId() {
@@ -124,19 +192,21 @@ public class VanillaModule extends ModuleImpl {
         if(InvMoveConfig.MOVEMENT.TEXT_FIELD_DISABLES.get() && recipeBookAllowMovement.get()) {
             // don't allow movement when focused on an active textfield
 
-            // search all fields and superclass fields for a EditBox
-            // TODO: cache this
             try {
-                Field[] fs = getDeclaredFieldsSuper(screen.getClass());
-
-                for (Field f : fs) {
-                    f.setAccessible(true);
-                    if (EditBox.class.isAssignableFrom(f.getType())) {
-                        EditBox tfw = (EditBox) f.get(screen);
-                        if (tfw != null && tfw.isVisible() && tfw.active && tfw.canConsumeInput()) return Movement.SUGGEST_DISABLE;
-                    }
+                if (hasActiveEditBoxWidget(screen)) {
+                    return Movement.SUGGEST_DISABLE;
                 }
-            } catch (Exception e) {
+            } catch (Exception | LinkageError e) {
+                e.printStackTrace();
+            }
+
+            // search all fields and superclass fields for an EditBox
+            try {
+                for (Field f : getEditBoxFields(screen.getClass())) {
+                    EditBox tfw = (EditBox) f.get(screen);
+                    if (isActiveEditBox(tfw)) return Movement.SUGGEST_DISABLE;
+                }
+            } catch (Exception | LinkageError e) {
                 e.printStackTrace();
             }
 
