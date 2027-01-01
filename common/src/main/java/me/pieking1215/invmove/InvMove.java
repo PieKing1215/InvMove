@@ -38,6 +38,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.spongepowered.asm.mixin.throwables.ClassMetadataNotFoundException;
 
 import java.io.File;
 import java.lang.reflect.Field;
@@ -501,7 +502,9 @@ public abstract class InvMove {
         List<Field> fs = new ArrayList<>();
 
         do{
-            fs.addAll(Arrays.asList(aClass.getDeclaredFields()));
+            try {
+                fs.addAll(Arrays.asList(aClass.getDeclaredFields()));
+            } catch (NoClassDefFoundError | ClassMetadataNotFoundException ignored) {}
         }while((aClass = aClass.getSuperclass()) != null);
 
         return fs.toArray(new Field[0]);
