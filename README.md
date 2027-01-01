@@ -85,3 +85,4 @@ Be careful downloading them from elsewhere, as unauthorized reposts are not moni
 
 The mod is licensed under the [GNU Lesser General Public License v3.0](https://github.com/PieKing1215/InvMove/blob/master/COPYING)
 
+This project does not accept any generative AI assisted contributions (code, research, debugging, etc.)
